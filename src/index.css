@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #2d2d2d;
+  --color-secondary: #ffcf01;
+  --color-backgroud: #333333;
+  --color-terciary: #f2f2f2;
+
+  --font-bebas: "Bebas Neue", sans-serif;
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-slide {
+  /* animation: name duration timing-function delay iteration-count direction fill-mode; */
+  animation: slide 15s linear infinite;
+}
+
+.bebas-neue-regular {
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
