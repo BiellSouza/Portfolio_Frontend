@@ -89,19 +89,19 @@ function Hero() {
                 ))}
               </div>
             </div>
-            <section className="w-[100%] mt-8 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)] xl:w-[60%]">
-              <div className="flex animate-slide">
+            <section className="w-full mt-8 overflow-visible [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)] xl:w-[60%]">
+              <div className="flex animate-slide hover:[animation-play-state:paused]">
                 {[0, 1].map((group) => (
                   <div
                     key={group}
-                    className="flex shrink-0 items-center gap-4 px-2"
+                    className="flex shrink-0 items-center gap-4 px-2 py-6"
                   >
                     {logos.map((img, index) => (
                       <img
                         key={`${group}-${index}`}
                         src={img}
                         alt="Tecnologia"
-                        className="h-10 w-auto object-contain xl:h-12"
+                        className="h-10 w-auto object-contain xl:h-12 transition-transform duration-300 hover:scale-125 hover:z-10 cursor-pointer"
                       />
                     ))}
                   </div>

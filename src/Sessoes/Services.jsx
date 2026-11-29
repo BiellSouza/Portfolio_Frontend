@@ -9,7 +9,7 @@ import number5 from "../assets/imagensServices/Five.png";
 import number6 from "../assets/imagensServices/Six.png";
 
 function Services() {
-  const [select, setSelect] = useState("01");
+  const [select, setSelect] = useState("02");
 
   const numberSlide = ["01", "02", "03", "04"];
 
@@ -18,51 +18,55 @@ function Services() {
       number: number1,
       title: "LOREM IPSULUM",
       paragraph: "Descrição do serviço...",
-      position: "right-1/2 -translate-x-62 translate-y-4",
+      position: "right-1/2 -translate-x-46 xl:-translate-x-62 translate-y-4",
     },
     {
       number: number2,
       title: "LOREM IPSULUM",
       paragraph: "Descrição do serviço...",
-      position: "right-1/2 -translate-x-42 translate-y-38",
+      position:
+        "right-1/2 -translate-x-26 xl:-translate-x-42 translate-y-32 xl:translate-y-38",
     },
     {
       number: number3,
       title: "LOREM IPSULUM",
       paragraph: "Descrição do serviço...",
-      position: "right-1/2 -translate-x-14 translate-y-72",
+      position:
+        "right-1/2 -translate-x-8 xl:-translate-x-14 translate-y-60 xl:translate-y-72",
     },
     {
       number: number4,
       title: "LOREM IPSULUM",
       paragraph: "Descrição do serviço...",
-      position: "left-1/2 translate-x-62 translate-y-4",
+      position: "left-1/2 translate-x-46 xl:translate-x-62 translate-y-4",
     },
     {
       number: number5,
       title: "LOREM IPSULUM",
       paragraph: "Descrição do serviço...",
-      position: "left-1/2 translate-x-42 translate-y-38",
+      position:
+        "left-1/2 translate-x-26 xl:translate-x-42 translate-y-32 xl:translate-y-38",
     },
     {
       number: number6,
       title: "LOREM IPSULUM",
       paragraph: "Descrição do serviço...",
-      position: "left-1/2 translate-x-14 translate-y-72",
+      position:
+        "left-1/2 translate-x-8 xl:translate-x-14 translate-y-60 xl:translate-y-72",
     },
   ];
   return (
     <div className="relative">
       <div className="h-[300px] bg-secondary"></div>
-      <h1 className="absolute text-6xl text-backgroud font-bebas right-1/6 translate-x-6 -translate-y-20">
+      <h1 className="absolute text-6xl text-backgroud font-bebas right-1/6 translate-x-14 xl:translate-x-6 -translate-y-20">
         Serviços
       </h1>
-      <div className="absolute left-1/2 -translate-x-1/2 -translate-y-60 rounded-full bg-secondary w-120 h-120" />
+      <div className="absolute left-1/2 -translate-x-1/2 -translate-y-60 rounded-full bg-secondary w-100 h-100 xl:w-120 xl:h-120" />
       <div className="absolute left-1/2 -translate-x-1/2 -translate-y-40 p-4 border-2 rounded-full border-backgroud">
         <img
           src={fotoProfile}
           alt=""
-          className="w-72 h-72 object-top object-cover rounded-full"
+          className="w-52 h-52 xl:w-72 xl:h-72 object-top object-cover rounded-full"
         />
       </div>
 

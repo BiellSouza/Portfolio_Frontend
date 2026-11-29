@@ -23,6 +23,11 @@
   animation: slide 15s linear infinite;
 }
 
+.animate-slide:hover {
+  /* animation: name duration timing-function delay iteration-count direction fill-mode; */
+  animation-play-state: paused;
+}
+
 .bebas-neue-regular {
   font-family: "Bebas Neue", sans-serif;
   font-weight: 400;
