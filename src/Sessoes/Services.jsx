@@ -58,7 +58,7 @@ function Services() {
   return (
     <div className="relative">
       <div className="h-[300px] bg-secondary"></div>
-      <h1 className="absolute text-6xl text-backgroud font-bebas right-1/6 translate-x-14 xl:translate-x-6 -translate-y-20">
+      <h1 className="absolute text-6xl text-backgroud font-bebas left-1/2 translate-x-58 xl:translate-x-68 -translate-y-22">
         Serviços
       </h1>
       <div className="absolute left-1/2 -translate-x-1/2 -translate-y-60 rounded-full bg-secondary w-100 h-100 xl:w-120 xl:h-120" />
