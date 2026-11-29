@@ -10,7 +10,6 @@ import number6 from "../assets/imagensServices/Six.png";
 
 function Services() {
   const [select, setSelect] = useState("02");
-
   const numberSlide = ["01", "02", "03", "04"];
 
   const services = [
