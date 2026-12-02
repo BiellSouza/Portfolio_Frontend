@@ -33,3 +33,16 @@
   font-weight: 400;
   font-style: normal;
 }
+
+.scroll-text::-webkit-scrollbar {
+  width: 2px;
+}
+
+.scroll-text::-webkit-scrollbar-track {
+  background: #2d2d2d;
+}
+
+.scroll-text::-webkit-scrollbar-thumb {
+  background: #ffcf01;
+  border-radius: 10px;
+}

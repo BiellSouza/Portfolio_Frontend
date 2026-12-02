@@ -82,9 +82,9 @@ function Services() {
         </div>
       ))}
 
-      <div className="h-[600px] bg-primary"></div>
+      <div className="h-[500px] bg-primary"></div>
 
-      <div className="flex gap-3 z-10 absolute -translate-y-34 -translate-x-36 left-1/2">
+      <div className="flex gap-3 z-10 absolute -translate-y-25 -translate-x-36 left-1/2">
         {numberSlide.map((number, index) => (
           <button
             onClick={() => setSelect(number)}

@@ -4,33 +4,13 @@ import iconGithub from "../assets/icons/github.svg";
 import iconLinkedin from "../assets/icons/linkedin.svg";
 import iconInstagram from "../assets/icons/instagram.svg";
 import imgProfile from "../assets/imagensHero/Profile.png";
-
-// Import das Logos
-import htmlLogo from "../assets/icons/html.svg";
-import cssLogo from "../assets/icons/css.svg";
-import javascriptLogo from "../assets/icons/javascript.svg";
-import reactLogo from "../assets/icons/react.svg";
-import nextLogo from "../assets/icons/next.svg";
-import tailwindLogo from "../assets/icons/tailwind.svg";
-import nodeLogo from "../assets/icons/node.svg";
-import figmaLogo from "../assets/icons/figma.svg";
+import Carrosel from "../componentes/Carrosel";
 
 function Hero() {
   const navigation = ["Início", "Serviços", "Trabalhos", "Contato"];
   const iconsContato = [iconGithub, iconLinkedin, iconInstagram];
   const [select, setSelect] = useState("01");
   const numberSlide = ["01", "02", "03"];
-
-  const logos = [
-    htmlLogo,
-    cssLogo,
-    javascriptLogo,
-    reactLogo,
-    nextLogo,
-    tailwindLogo,
-    nodeLogo,
-    figmaLogo,
-  ];
 
   return (
     <div className="bg-primary h-[700px] flex items-start overflow-hidden relative xl:h-[800px]">
@@ -89,25 +69,7 @@ function Hero() {
                 ))}
               </div>
             </div>
-            <section className="w-full mt-8 overflow-visible [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)] xl:w-[60%]">
-              <div className="flex animate-slide hover:[animation-play-state:paused]">
-                {[0, 1].map((group) => (
-                  <div
-                    key={group}
-                    className="flex shrink-0 items-center gap-4 px-2 py-6"
-                  >
-                    {logos.map((img, index) => (
-                      <img
-                        key={`${group}-${index}`}
-                        src={img}
-                        alt="Tecnologia"
-                        className="h-10 w-auto object-contain xl:h-12 transition-transform duration-300 hover:scale-125 hover:z-10 cursor-pointer"
-                      />
-                    ))}
-                  </div>
-                ))}
-              </div>
-            </section>
+            <Carrosel />
           </div>
           <div className="relative flex items-center justify-center">
             {/* Círculo de fundo */}

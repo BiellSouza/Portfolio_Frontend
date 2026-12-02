@@ -4,6 +4,9 @@ import star from "../assets/imagensProducts/stars.png";
 import logoIcon from "../assets/imagensProducts/logoIcon.png";
 import github from "../assets/icons/github.svg";
 import { ChevronLeft, ChevronRight, Globe } from "lucide-react";
+import prevClean_Stock from "../assets/imagensProducts/videos/prevCleanStock.mov";
+import imgPrevClean from "../assets/imagensProducts/imgPrevClean.png";
+import projectClean from "../assets/imagensProducts/projectGithub.png";
 
 function Projects() {
   const [select, setSelect] = useState("02");
@@ -12,7 +15,8 @@ function Projects() {
 
   return (
     <div className="py-24 bg-backgroud">
-      <div className="max-w-[900px] bg-primary h-[600px] translate-x-15 -translate-y-10 flex">
+      <div className="max-w-[900px] w-full bg-primary h-[600px] relative -translate-y-10 flex mx-auto">
+        {" "}
         <div className="bg-terciary w-[32%] h-full p-8">
           <div>
             <img
@@ -29,11 +33,25 @@ function Projects() {
             <img src={star} alt="" className="w-18 mt-1 ml-1" />
           </div>
           <div className="mt-8 flex flex-col gap-4 items-center w-full">
-            <div className="w-48 h-25 bg-backgroud" />
-            <div className="w-48 h-25 bg-backgroud" />
+            <img
+              src={projectClean}
+              alt=""
+              className="w-48 h-26 border border-backgroud "
+            />
+            <img
+              src={imgPrevClean}
+              alt=""
+              className="w-48 h-25 border border-backgroud"
+            />
 
             <div className="relative mt-4">
-              <div className="w-48 h-26 bg-backgroud relative z-50" />
+              <video
+                autoPlay="true"
+                muted
+                loop
+                src={prevClean_Stock}
+                className="w-48 h-25 border border-backgroud z-50 relative"
+              ></video>
               <div className="absolute border-3 border-backgroud w-[90%] h-32 -bottom-3 left-2.5 z-0" />
             </div>
           </div>
@@ -43,15 +61,13 @@ function Projects() {
             className="absolute right-1/2 translate-x-20 w-98 -translate-y-108"
           />
         </div>
-
         <div className="bg-secondary h-fit w-fit p-2 rounded-full absolute left-1 -translate-x-7 translate-y-72">
           <ChevronLeft className="size-10" />
         </div>
         <div className="bg-secondary h-fit w-fit p-2 rounded-full absolute right-1 translate-x-7 translate-y-72">
           <ChevronRight className="size-10" />
         </div>
-
-        <div className=" absolute left-1/2 translate-x-28 mt-8">
+        <div className="absolute left-1/2 translate-x-28 mt-8">
           <h1 className="text-white text-2xl w-72">
             Sistema simples de Estoque{" "}
             <span className="text-secondary">Clean_Stock</span>
@@ -106,7 +122,7 @@ function Projects() {
         </div>
       </div>
 
-      <div className="flex gap-3 z-10 absolute translate-y-0 -translate-x-36 left-1/2">
+      <div className="flex gap-3 z-10 absolute mt-4 -translate-x-36 left-1/2">
         {numberSlide.map((number, index) => (
           <button
             onClick={() => setSelect(number)}
