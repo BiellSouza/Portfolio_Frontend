@@ -129,8 +129,7 @@ function Contact() {
           </p>
           <h1 className="text-7xl font-bebas">Informações</h1>
 
-          <div className="h-[400px] overflow-y-auto p-4 scroll-text -ml-3 text-white relative">
-            <div className="border-r-2 border-secondary h-full absolute left-1/2 translate-x-47" />
+          <div className="h-[400px]  border-r-2 border-secondary overflow-y-auto p-4 scroll-text -ml-3 text-white relative">
             <p>
               {" "}
               Role para baixo para continuar lendo e conhecer um pouco mais da
