@@ -1,8 +1,11 @@
 import React from "react";
 import Carrosel from "../componentes/Carrosel";
+import iconGithub from "../assets/icons/github.svg";
+import iconLinkedin from "../assets/icons/linkedin.svg";
+import iconInstagram from "../assets/icons/instagram.svg";
+import curriculo from "../assets/documents/curriculo.pdf";
 import imgProfile from "../assets/imagensHero/Profile.png";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { div, p } from "framer-motion/client";
+import { ArrowUp, ChevronRight, Download } from "lucide-react";
 
 function Contact() {
   const cursos = [
@@ -98,28 +101,86 @@ function Contact() {
       why: "Controle de acesso baseado em funções e permissões",
     },
   ];
+
+  const iconsContato = [
+    {
+      icon: iconGithub,
+      link: "https://github.com/BiellSouza",
+      name: "GitHub",
+    },
+    {
+      icon: iconLinkedin,
+      link: "https://www.linkedin.com/in/gabriel-souza-b9945929a",
+      name: "LinkedIn",
+    },
+    {
+      icon: iconInstagram,
+      link: "https://www.instagram.com/biel.souza.904?evlk=NW5tc2NoOTk4Mzc3",
+      name: "Instagram",
+    },
+  ];
   return (
-    <div className="bg-primary h-[700px] flex flex-col items-start overflow-hidden relative xl:h-[800px]">
-      <div className="w-92 mx-auto overflow-x-hidden">
+    <div className="h-[800px] flex flex-col items-start overflow-hidden relative xl:min-h-[900px] bg-secondary w-full">
+      <div
+        className="absolute inset-0 bg-[#2d2d2d] lg:hidden xl:flex"
+        style={{
+          clipPath: "polygon(0 0, 25% 0, 55% 100%, 0 100%)",
+        }}
+      />
+
+      <div
+        className="absolute inset-0 bg-[#2d2d2d] xl:hidden"
+        style={{
+          clipPath: "polygon(0 0, 20% 0, 50% 100%, 0 100%)",
+        }}
+      />
+      <div className="w-[45%] xl:w-[30%] 2xl:max-w-[25%] mx-auto">
         <Carrosel />
       </div>
 
       <div className="flex items-center gap-12 w-full justify-center mt-10">
-        <div className="relative flex items-center justify-center">
-          {/* Foto */}
-          <img
-            src={imgProfile}
-            alt=""
-            className="relative z-10 max-w-98 border p-10 rounded-full border-white/40 xl:max-w-122"
-          />
+        <div className="flex flex-col gap-4">
+          <div className="relative flex items-center justify-center">
+            {/* Foto */}
+            <img
+              src={imgProfile}
+              alt=""
+              className="relative z-10 max-w-98 border p-10 rounded-full border-white/40 xl:max-w-122"
+            />
 
-          {/* Elementos decorativos */}
-          <div className="w-4 h-4 absolute bottom-34 -left-0 rounded-full bg-secondary xl:-left-1 xl:top-68 z-20" />
+            {/* Elementos decorativos */}
+            <div className="w-4 h-4 absolute bottom-34 -left-0 rounded-full bg-secondary xl:-left-1 xl:top-68 z-20" />
 
-          <div className="w-3 h-3 absolute bottom-16 right-10 rounded-full bg-secondary xl:right-17 z-20" />
+            <div className="w-3 h-3 absolute bottom-16 right-10 rounded-full bg-primary xl:right-17 z-20" />
 
-          <div className="w-12 h-12 absolute bottom-70 right-4 rounded-full bg-secondary xl:-right-4 z-20" />
+            <div className="w-12 h-12 absolute bottom-70 right-4 rounded-full bg-primary xl:-right-4 z-20" />
+          </div>
+          <div className="flex items-center gap-6 mt-6 z-10 mx-auto">
+            <a href={curriculo} download="curriculo.pdf">
+              <button className="text-white text-sm bg-primary border-2 border-secondary cursor-pointer hover:bg-secondary hover:border-primary hover:text-black hover:scale-95 duration-500 transition-all px-2 py-2 rounded-md flex items-center gap-2">
+                Baixar Currículo{" "}
+                <span>
+                  <Download className="size-4" />
+                </span>
+              </button>
+            </a>
+            <div className="flex gap-4 xl:gap-3">
+              {iconsContato.map((item, index) => (
+                <a
+                  key={index}
+                  href={item.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.name}
+                  className="max-w-10 bg-secondary p-2 rounded-full cursor-pointer hover:scale-95 duration-500 transition-all"
+                >
+                  <img src={item.icon} alt={item.name} />
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
+
         <div className="max-w-92">
           <p className="flex items-center text-sm">
             <span>
@@ -129,7 +190,7 @@ function Contact() {
           </p>
           <h1 className="text-7xl font-bebas">Informações</h1>
 
-          <div className="h-[400px]  border-r-2 border-secondary overflow-y-auto p-4 scroll-text -ml-3 text-white relative">
+          <div className="h-[400px]  border-r-2 border-secondary overflow-y-auto p-4 scroll-text -ml-3 text-blak relative">
             <p>
               {" "}
               Role para baixo para continuar lendo e conhecer um pouco mais da
@@ -169,7 +230,7 @@ function Contact() {
                 <span>
                   <ChevronRight className="-ml-1 size-4" />
                 </span>
-                Sobre Mim:{" "}
+                Minha Experiência:{" "}
               </p>
 
               <p className="ml-3">
@@ -299,6 +360,18 @@ function Contact() {
           </div>
         </div>
       </div>
+
+      <button
+        className="absolute right-4 cursor-pointer hover:scale-95 duration-500 transition-all bottom-4 size-10 bg-primary flex items-center justify-center rounded-full"
+        onClick={() =>
+          window.scrollTo({
+            top: 0,
+            behavior: "smooth",
+          })
+        }
+      >
+        <ArrowUp className="text-secondary" />
+      </button>
     </div>
   );
 }

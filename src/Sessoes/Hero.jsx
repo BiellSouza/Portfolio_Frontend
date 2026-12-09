@@ -1,14 +1,37 @@
 import React, { useState } from "react";
-import { ChevronRight, Download } from "lucide-react";
+import Carrosel from "../componentes/Carrosel";
 import iconGithub from "../assets/icons/github.svg";
+import { ChevronRight, Download } from "lucide-react";
 import iconLinkedin from "../assets/icons/linkedin.svg";
+import curriculo from "../assets/documents/curriculo.pdf";
 import iconInstagram from "../assets/icons/instagram.svg";
 import imgProfile from "../assets/imagensHero/Profile.png";
-import Carrosel from "../componentes/Carrosel";
 
 function Hero() {
+  // const navigation = [
+  //   { name: "Início", link: "#inicio" },
+  //   { name: "Serviços", link: "#servicos" },
+  //   { name: "Trabalhos", link: "#trabalhos" },
+  //   { name: "Contato", link: "#contato" },
+  // ];
   const navigation = ["Início", "Serviços", "Trabalhos", "Contato"];
-  const iconsContato = [iconGithub, iconLinkedin, iconInstagram];
+  const iconsContato = [
+    {
+      icon: iconGithub,
+      link: "https://github.com/BiellSouza",
+      name: "GitHub",
+    },
+    {
+      icon: iconLinkedin,
+      link: "https://www.linkedin.com/in/gabriel-souza-b9945929a",
+      name: "LinkedIn",
+    },
+    {
+      icon: iconInstagram,
+      link: "https://www.instagram.com/biel.souza.904?evlk=NW5tc2NoOTk4Mzc3",
+      name: "Instagram",
+    },
+  ];
   const [select, setSelect] = useState("01");
   const numberSlide = ["01", "02", "03"];
 
@@ -51,25 +74,33 @@ function Hero() {
               Sou especialista em criar experiências digitais elegantes e sou
               proficiente em diversas linguagens de programação e tecnologias.
             </p>
-            <div className="flex items-center gap-4 mt-6">
-              <button className="text-white bg-primary border-2 border-secondary cursor-pointer hover:bg-secondary hover:border-primary hover:text-black hover:scale-95 duration-500 transition-all px-4 py-2 rounded-md flex items-center gap-2">
-                Baixar Currículo{" "}
-                <span>
-                  <Download className="size-5" />
-                </span>
-              </button>
-              <div className="flex gap-4 xl:gap-8">
-                {iconsContato.map((icon, index) => (
-                  <button
+            <div className="flex items-center gap-6 mt-6">
+              <a href={curriculo} download="curriculo.pdf">
+                <button className="text-white text-sm bg-primary border-2 border-secondary cursor-pointer hover:bg-secondary hover:border-primary hover:text-black hover:scale-95 duration-500 transition-all px-2 py-2 rounded-md flex items-center gap-2">
+                  Baixar Currículo{" "}
+                  <span>
+                    <Download className="size-4" />
+                  </span>
+                </button>
+              </a>
+              <div className="flex gap-4 xl:gap-3">
+                {iconsContato.map((item, index) => (
+                  <a
                     key={index}
+                    href={item.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={item.name}
                     className="max-w-10 bg-secondary p-2 rounded-full cursor-pointer hover:scale-95 duration-500 transition-all"
                   >
-                    <img src={icon} alt="" className="" />
-                  </button>
+                    <img src={item.icon} alt={item.name} />
+                  </a>
                 ))}
               </div>
             </div>
-            <Carrosel />
+            <div className="w-[85%] xl:w-[70%] 2xl:max-w-[50%] -mt-6">
+              <Carrosel />
+            </div>
           </div>
           <div className="relative flex items-center justify-center">
             {/* Círculo de fundo */}
