@@ -1,140 +1,57 @@
-import React, { useState } from "react";
-import Carrosel from "../componentes/Carrosel";
-import iconGithub from "../assets/icons/github.svg";
-import { ChevronRight, Download } from "lucide-react";
-import iconLinkedin from "../assets/icons/linkedin.svg";
-import curriculo from "../assets/documents/curriculo.pdf";
-import iconInstagram from "../assets/icons/instagram.svg";
-import imgProfile from "../assets/imagensHero/Profile.png";
+import React from "react";
+import { ArrowDown } from "lucide-react";
 
 function Hero() {
-  // const navigation = [
-  //   { name: "Início", link: "#inicio" },
-  //   { name: "Serviços", link: "#servicos" },
-  //   { name: "Trabalhos", link: "#trabalhos" },
-  //   { name: "Contato", link: "#contato" },
-  // ];
-  const navigation = ["Início", "Serviços", "Trabalhos", "Contato"];
-  const iconsContato = [
-    {
-      icon: iconGithub,
-      link: "https://github.com/BiellSouza",
-      name: "GitHub",
-    },
-    {
-      icon: iconLinkedin,
-      link: "https://www.linkedin.com/in/gabriel-souza-b9945929a",
-      name: "LinkedIn",
-    },
-    {
-      icon: iconInstagram,
-      link: "https://www.instagram.com/biel.souza.904?evlk=NW5tc2NoOTk4Mzc3",
-      name: "Instagram",
-    },
-  ];
-  const [select, setSelect] = useState("01");
-  const numberSlide = ["01", "02", "03"];
-
   return (
-    <div className="bg-primary h-[700px] flex items-start overflow-hidden relative xl:h-[800px]">
-      <div className="bg-secondary h-screen w-20"></div>
-      <div>
-        <section className="flex items-center justify-between py-6 px-10 w-full ">
-          <h1 className="flex items-center gap-1 text-secondary text-3xl">
-            <span>
-              <ChevronRight />
-            </span>
-            Portfólio
-          </h1>
-          <div className="absolute z-10 left-1/2 -translate-x-1/3 flex items-center gap-18 uppercase">
-            {navigation.map((item, index) => (
-              <div key={index}>
-                <a
-                  className="text-white text-sm font-extralight cursor-pointer hover:text-secondary duration-500 transition-all"
-                  href="#"
-                >
-                  {item}
-                </a>
-              </div>
-            ))}
-          </div>
-        </section>
-        <section className="flex items-center justify-between w-full px-10 pt-20">
-          <div className="w-[45%] xl:w-[50%]">
-            <h3 className="flex items-center gap-1 text-secondary text-lg">
-              <span>
-                <ChevronRight className="size-5" />
-              </span>
-              Desenvolvedor Frontend
-            </h3>
-            <h1 className="text-[55px] leading-13 max-w-98 font-medium text-white mt-2 xl:text-[65px] xl:max-w-full xl:leading-16">
-              Gabriel de Souza
-            </h1>
-            <p className="text-[14px] text-white w-full mt-2 xl:text-[22px]">
-              Sou especialista em criar experiências digitais elegantes e sou
-              proficiente em diversas linguagens de programação e tecnologias.
-            </p>
-            <div className="flex items-center gap-6 mt-6">
-              <a href={curriculo} download="curriculo.pdf">
-                <button className="text-white text-sm bg-primary border-2 border-secondary cursor-pointer hover:bg-secondary hover:border-primary hover:text-black hover:scale-95 duration-500 transition-all px-2 py-2 rounded-md flex items-center gap-2">
-                  Baixar Currículo{" "}
-                  <span>
-                    <Download className="size-4" />
-                  </span>
-                </button>
-              </a>
-              <div className="flex gap-4 xl:gap-3">
-                {iconsContato.map((item, index) => (
-                  <a
-                    key={index}
-                    href={item.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={item.name}
-                    className="max-w-10 bg-secondary p-2 rounded-full cursor-pointer hover:scale-95 duration-500 transition-all"
-                  >
-                    <img src={item.icon} alt={item.name} />
-                  </a>
-                ))}
-              </div>
-            </div>
-            <div className="w-[85%] xl:w-[70%] 2xl:max-w-[50%] -mt-6">
-              <Carrosel />
-            </div>
-          </div>
-          <div className="relative flex items-center justify-center">
-            {/* Círculo de fundo */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/8 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-backgroud xl:h-[950px]" />
-
-            {/* Foto */}
-            <img
-              src={imgProfile}
-              alt=""
-              className="relative z-10 max-w-98 border p-10 rounded-full border-white/40 xl:max-w-122"
-            />
-
-            {/* Elementos decorativos */}
-            <div className="w-4 h-4 absolute bottom-34 -left-0 rounded-full bg-secondary xl:-left-1 xl:top-68 z-20" />
-
-            <div className="w-3 h-3 absolute bottom-16 right-10 rounded-full bg-secondary xl:right-17 z-20" />
-
-            <div className="w-12 h-12 absolute bottom-70 right-4 rounded-full bg-secondary xl:-right-4 z-20" />
-          </div>
-
-          <div className="flex gap-3 flex-col z-10">
-            {numberSlide.map((number, index) => (
-              <button
-                onClick={() => setSelect(number)}
-                key={index}
-                className={`px-5 py-2 flex cursor-pointer hover:scale-95 transition-all duration-500 rounded-full ${select === number ? "text-black bg-secondary" : "text-white"}`}
-              >
-                {number}
-              </button>
-            ))}
-          </div>
-        </section>
+    <section
+      id="inicio"
+      className="min-h-screen px-5 py-6 flex flex-col justify-between items-center text-center"
+    >
+      {/* Topo */}
+      <div className="flex items-center gap-2">
+        <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+        <p className="text-primary textMain tracking-[0.3em] uppercase">
+          Welcome to my portfolio
+        </p>
       </div>
-    </div>
+
+      {/* Conteúdo principal */}
+      <div className="flex flex-col items-center w-full">
+        <span className="text-white/40 text-xs tracking-[0.5em] uppercase mb-4">
+          Desenvolvedor Web
+        </span>
+
+        <h1 className="text-white text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-light tracking-tight">
+          Gabriel
+          <span className="text-primary">.</span>
+        </h1>
+
+        <div className="w-24 h-px bg-primary my-6" />
+
+        <p className="text-primary textMain tracking-wide">
+          Desenvolvedor Full Stack
+        </p>
+
+        <p className="text-white/50 text-sm max-w-[300px] mt-4 leading-relaxed">
+          Transformando ideias em experiências digitais através da tecnologia e
+          criatividade.
+        </p>
+
+        {/* Scroll */}
+        <a
+          href="/sobre"
+          aria-label="Ir para a seção sobre"
+          className="border border-primary w-12 h-12 flex items-center justify-center rounded-full mt-10 text-primary hover:bg-primary hover:text-black transition-all duration-300 animate-bounce"
+        >
+          <ArrowDown size={20} />
+        </a>
+      </div>
+
+      {/* Rodapé */}
+      <p className="text-primary/60 text-[10px] tracking-[0.25em] uppercase">
+        © 2026 — All rights reserved
+      </p>
+    </section>
   );
 }
 

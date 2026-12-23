@@ -1,17 +1,23 @@
-import "./index.css";
-import Contact from "./Sessoes/Contact";
+import { Routes, Route } from "react-router-dom";
+
 import Hero from "./Sessoes/Hero";
+import About from "./Sessoes/About";
 import Projects from "./Sessoes/Projects";
-import Services from "./Sessoes/Services";
 
 function Index() {
   return (
-    <>
-      <Hero />
-      <Services />
-      <Projects />
-      <Contact />
-    </>
+    <Routes>
+      <Route path="/" element={<Hero />} />
+      <Route
+        path="/sobre"
+        element={
+          <>
+            <About />
+            <Projects />
+          </>
+        }
+      />
+    </Routes>
   );
 }
 
