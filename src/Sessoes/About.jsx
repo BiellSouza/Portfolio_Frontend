@@ -16,14 +16,14 @@ function About() {
   return (
     <main
       id="inicio"
-      className="relative min-h-screen overflow-hidden bg-backgroud"
+      className="relative min-h-screen overflow-hidden bg-backgroud border-b border-primary"
     >
       <Navbar />
 
       {/* Elementos decorativos */}
       <div className="absolute top-20 -left-40 w-80 h-80 bg-primary/10 blur-[120px] rounded-full pointer-events-none" />
 
-      <section className="relative max-w-7xl mx-auto px-6 md:px-12 lg:px-20 pt-10 md:pt-20 pb-12">
+      <section className="relative max-w-7xl mx-auto px-6 md:px-12 lg:px-20 pt-10 md:pt-20 pb-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-12 lg:gap-20">
           {/* FOTO */}
           <div className="relative flex justify-center items-center order-1 lg:order-2">
@@ -63,7 +63,7 @@ function About() {
             </div>
 
             {/* Título */}
-            <h1 className="text-white text-4xl sm:text-5xl lg:text-7xl xl:text-5xl font-semibold leading-[1.1] tracking-tight">
+            <h1 className="text-white text-4xl sm:text-5xl lg:text-4xl xl:text-5xl font-semibold leading-[1.1] tracking-tight">
               Transformando ideias em{" "}
               <span className="text-primary">experiências digitais.</span>
             </h1>
