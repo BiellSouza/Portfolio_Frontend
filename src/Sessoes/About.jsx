@@ -98,7 +98,7 @@ function About() {
             {/* Botões */}
             <div className="flex flex-col sm:flex-row gap-3 mt-9 w-full sm:w-auto">
               <a
-                href="#projetos"
+                href="https://github.com/BiellSouza"
                 className="group flex items-center justify-center gap-3 bg-primary text-black px-6 py-3 rounded-full text-sm font-medium hover:scale-105 transition-all duration-300"
               >
                 Explorar projetos
