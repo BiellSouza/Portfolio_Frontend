@@ -2,10 +2,10 @@ import { X, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 
 const navigation = [
-  { name: "Início", number: "01", href: "#inicio" },
-  { name: "Sobre", number: "02", href: "#sobre" },
-  { name: "Projetos", number: "03", href: "#projetos" },
-  { name: "Contato", number: "04", href: "#contato" },
+  { name: "Início", number: "01", href: "/" },
+  // { name: "Sobre", number: "02", href: "#sobre" },
+  { name: "Projetos", number: "02", href: "#projetos" },
+  // { name: "Contato", number: "04", href: "#contato" },
 ];
 
 function Sidebar({ setSidebarOpen }) {

@@ -18,7 +18,7 @@ function About() {
       id="inicio"
       className="relative min-h-screen overflow-hidden bg-backgroud border-b border-primary"
     >
-      <Navbar />
+      {/* <Navbar /> */}
 
       {/* Elementos decorativos */}
       <div className="absolute top-20 -left-40 w-80 h-80 bg-primary/10 blur-[120px] rounded-full pointer-events-none" />
@@ -99,6 +99,7 @@ function About() {
             <div className="flex flex-col sm:flex-row gap-3 mt-9 w-full sm:w-auto">
               <a
                 href="https://github.com/BiellSouza"
+                target="_blank"
                 className="group flex items-center justify-center gap-3 bg-primary text-black px-6 py-3 rounded-full text-sm font-medium hover:scale-105 transition-all duration-300"
               >
                 Explorar projetos
